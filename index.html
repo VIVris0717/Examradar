@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101b34">
+  <meta name="description" content="EXAMRADAR AI — personal current affairs and SSC/UPSC revision companion.">
+  <title>EXAMRADAR AI</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="EXAMRADAR AI home">
+        <span class="brand-mark">⌁</span><span><b>EXAMRADAR</b><small>AI • EXAM INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-page="news"><span>▤</span> Current affairs</button>
+        <button class="nav-item" data-page="ssc"><span>▣</span> SSC preparation</button>
+        <button class="nav-item" data-page="upsc"><span>◈</span> UPSC preparation</button>
+        <button class="nav-item" data-page="analyze"><span>✳</span> Analyze / Quiz</button>
+        <button class="nav-item" data-page="revision"><span>▧</span> Revision centre</button>
+        <button class="nav-item" data-page="alerts"><span>◷</span> Exam alerts</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><div><b>Private workspace</b><small>Your data stays in this browser</small></div></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" data-page="home"><span class="brand-mark">⌁</span><b>EXAMRADAR</b></button>
+        <div class="breadcrumb"><span>PERSONAL WORKSPACE</span><i>/</i><b id="pageName">Overview</b></div>
+        <div class="top-actions">
+          <span class="today" id="todayLabel"></span>
+          <button class="icon-btn" id="installBtn" title="Install app" hidden>＋</button>
+          <button class="refresh-btn" id="globalRefresh"><span>↻</span> <em>Refresh news</em></button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="live-dot"></span> YOUR DAILY EXAMINATION INTELLIGENCE</div>
+            <h1>Stay informed.<br><span>Stay exam-ready.</span></h1>
+            <p>One focused place for India's and the world's examination-relevant developments.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-goto="news">Explore current affairs <span>→</span></button>
+              <button class="ghost-btn" data-goto="analyze">Start a practice quiz</button>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">⌁</div><span class="orbit-tag tag-one">SSC</span><span class="orbit-tag tag-two">UPSC</span><span class="orbit-tag tag-three">INDIA + WORLD</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>Saved articles</small><strong id="statArticles">0</strong><span class="stat-foot">In your library</span></div></article>
+          <article class="stat-card"><span class="stat-icon violet">✳</span><div><small>Quiz attempts</small><strong id="statAttempts">0</strong><span class="stat-foot">Practice sessions</span></div></article>
+          <article class="stat-card"><span class="stat-icon amber">▧</span><div><small>Revision items</small><strong id="statRevision">0</strong><span class="stat-foot">Bookmarked for review</span></div></article>
+          <article class="stat-card"><span class="stat-icon green">◷</span><div><small>Last sync</small><strong class="stat-sync" id="statSync">Not yet</strong><span class="stat-foot">News source status</span></div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR DAILY BRIEFING</div><h2>Today's focus</h2></div><button class="text-btn" data-goto="news">View all updates →</button></div>
+        <div class="content-grid">
+          <div class="panel feature-panel">
+            <div class="panel-head"><div><b>Latest current affairs</b><small>Public news discovery • examination filters</small></div><span class="pill" id="homeNewsCount">0 updates</span></div>
+            <div id="homeNews" class="news-list"><div class="empty-state">Refresh news to discover the latest public updates.</div></div>
+          </div>
+          <div class="panel daily-panel">
+            <div class="panel-head"><div><b>Practice for today</b><small>Turn reading into recall</small></div><span class="panel-symbol">✳</span></div>
+            <div class="daily-number">01</div><h3>Test what you know</h3><p>Generate a short practice set from saved current-affairs headlines or your own revision notes.</p><button class="primary-btn full" data-goto="analyze">Open Analyze <span>→</span></button>
+            <div class="daily-divider"></div><div class="mini-row"><span>Revision queue</span><b id="homeRevisionCount">0 items</b></div><button class="text-btn" data-goto="revision">Open revision centre →</button>
+          </div>
+        </div>
+        <div class="source-foot"><span class="privacy-dot"></span> EXAMRADAR stores your personal activity locally on this device. News availability depends on public source access.</div>
+      </section>
+
+      <section class="page" id="page-news">
+        <div class="page-intro"><div class="eyebrow">THE DAILY BRIEFING</div><h1>Current affairs</h1><p>Discover public news, then filter it through an examination lens.</p></div>
+        <div class="toolbar">
+          <div class="search-wrap"><span>⌕</span><input id="newsSearch" placeholder="Search headlines, countries, topics..." autocomplete="off"></div>
+          <select id="newsRange" aria-label="Date range"><option value="1d">Last 24 hours</option><option value="3d">Last 3 days</option><option value="7d" selected>Last 7 days</option><option value="30d">Last 30 days</option></select>
+          <button class="primary-btn" id="newsRefresh">↻ Fetch updates</button>
+        </div>
+        <div class="filter-row" id="newsFilters">
+          <button class="filter-chip selected" data-filter="All">All topics</button>
+          <button class="filter-chip" data-filter="National">National</button>
+          <button class="filter-chip" data-filter="International">International</button>
+          <button class="filter-chip" data-filter="Economy">Economy</button>
+          <button class="filter-chip" data-filter="Science & Tech">Science & Tech</button>
+          <button class="filter-chip" data-filter="Environment">Environment</button>
+          <button class="filter-chip" data-filter="Defence">Defence</button>
+          <button class="filter-chip" data-filter="Sports">Sports</button>
+        </div>
+        <div class="result-meta"><span id="newsResultCount">No articles loaded</span><span id="newsSyncText">Use Fetch updates to check public news sources.</span></div>
+        <div id="newsList" class="news-grid"><div class="empty-state wide">No current affairs loaded yet. Select <b>Fetch updates</b> to search public news data.</div></div>
+      </section>
+
+      <section class="page" id="page-ssc">
+        <div class="page-intro"><div class="eyebrow">OBJECTIVE • FACT-BASED • QUICK REVISION</div><h1>SSC preparation</h1><p>Build a compact General Awareness revision bank for SSC CGL, CHSL, CPO, MTS and other exams.</p></div>
+        <div class="exam-banner"><div><span class="eyebrow">SSC GENERAL AWARENESS</span><h2>Facts you can recall under pressure.</h2><p>Save useful developments and create revision notes as you study.</p></div><span class="banner-mark">SSC</span></div>
+        <div class="quick-categories" id="sscCategories">
+          <button data-cat="National" class="category-card"><span>🇮🇳</span><b>National affairs</b><small>Policies & initiatives</small></button>
+          <button data-cat="Economy" class="category-card"><span>₹</span><b>Economy & banking</b><small>RBI, budget, indices</small></button>
+          <button data-cat="Sports" class="category-card"><span>🏅</span><b>Sports & awards</b><small>Winners & honours</small></button>
+          <button data-cat="Science & Tech" class="category-card"><span>⚛</span><b>Science & technology</b><small>Space & innovation</small></button>
+          <button data-cat="Defence" class="category-card"><span>✈</span><b>Defence</b><small>Exercises & systems</small></button>
+          <button data-cat="Environment" class="category-card"><span>🌿</span><b>Environment</b><small>Ecology & biodiversity</small></button>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR SSC NEWS BANK</div><h2>Saved for SSC</h2></div><button class="text-btn" data-goto="news">Find more →</button></div>
+        <div id="sscNews" class="news-grid compact-grid"><div class="empty-state wide">Save articles from Current Affairs to build your SSC revision bank.</div></div>
+      </section>
+
+      <section class="page" id="page-upsc">
+        <div class="page-intro"><div class="eyebrow">PRELIMS • MAINS • GS SYLLABUS</div><h1>UPSC preparation</h1><p>Connect important developments with concepts, governance and the wider context.</p></div>
+        <div class="upsc-grid">
+          <article class="upsc-card"><span>GS I</span><h3>History, society & geography</h3><p>Culture, places in news, social developments and geographical context.</p></article>
+          <article class="upsc-card"><span>GS II</span><h3>Polity & governance</h3><p>Constitution, institutions, public policy and international relations.</p></article>
+          <article class="upsc-card"><span>GS III</span><h3>Economy, S&T & environment</h3><p>Economic development, science, security and ecology.</p></article>
+          <article class="upsc-card"><span>GS IV</span><h3>Ethics & integrity</h3><p>Ethical dimensions, public service values and case-study themes.</p></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR UPSC NEWS BANK</div><h2>Saved for UPSC</h2></div><button class="text-btn" data-goto="news">Find more →</button></div>
+        <div id="upscNews" class="news-grid compact-grid"><div class="empty-state wide">Save articles from Current Affairs to build your UPSC revision bank.</div></div>
+      </section>
+
+      <section class="page" id="page-analyze">
+        <div class="page-intro"><div class="eyebrow">ACTIVE RECALL • PRACTICE • IMPROVE</div><h1>Analyze your preparation</h1><p>Create practice questions from your saved news and personal revision notes.</p></div>
+        <div class="quiz-layout">
+          <div class="panel quiz-config">
+            <div class="panel-head"><div><b>Build a practice set</b><small>Choose your exam and question source</small></div><span class="panel-symbol">✳</span></div>
+            <label class="field-label">Examination</label><div class="segmented" id="examChoice"><button class="selected" data-value="SSC">SSC</button><button data-value="UPSC">UPSC</button></div>
+            <label class="field-label">Question source</label><select id="quizSource"><option value="saved">Saved current-affairs articles</option><option value="notes">My revision notes</option><option value="all">Both saved articles and notes</option></select>
+            <label class="field-label">Number of questions</label><div class="segmented count-choice" id="questionChoice"><button class="selected" data-value="5">5</button><button data-value="10">10</button><button data-value="15">15</button></div>
+            <label class="field-label">Difficulty</label><select id="quizDifficulty"><option>Mixed</option><option>Easy</option><option>Moderate</option><option>Difficult</option></select>
+            <div class="notice"><b>About these questions</b><p>Without a connected LLM, the app creates transparent recall and topic-classification questions from your saved material. These are practice aids, not official SSC/UPSC questions.</p></div>
+            <button class="primary-btn full" id="generateQuiz">Generate practice set <span>→</span></button>
+          </div>
+          <div class="panel quiz-side"><div class="eyebrow">YOUR PRACTICE SNAPSHOT</div><div class="practice-stat"><strong id="quizAttempts">0</strong><span>Quiz attempts</span></div><div class="practice-stat"><strong id="quizAccuracy">—</strong><span>Average accuracy</span></div><div class="practice-stat"><strong id="quizBest">—</strong><span>Best score</span></div><div class="daily-divider"></div><h3>Make revision active</h3><p>Read a short note, hide the answer, and retrieve it from memory. Consistent recall beats passive scrolling.</p><button class="text-btn" data-goto="revision">Go to revision centre →</button></div>
+        </div>
+        <div id="quizArea"></div>
+      </section>
+
+      <section class="page" id="page-revision">
+        <div class="page-intro"><div class="eyebrow">YOUR PERSONAL KNOWLEDGE BANK</div><h1>Revision centre</h1><p>Save articles and write your own question-and-answer cards for active recall.</p></div>
+        <div class="revision-layout">
+          <div class="panel note-form">
+            <div class="panel-head"><div><b>Create a revision card</b><small>Add a fact you want to remember</small></div><span class="panel-symbol">＋</span></div>
+            <label class="field-label" for="noteQuestion">Question / prompt</label><textarea id="noteQuestion" rows="3" placeholder="Example: What is the main objective of this scheme?"></textarea>
+            <label class="field-label" for="noteAnswer">Answer / explanation</label><textarea id="noteAnswer" rows="4" placeholder="Write the answer in your own words..."></textarea>
+            <label class="field-label" for="noteTopic">Topic</label><select id="noteTopic"><option>National</option><option>International</option><option>Polity</option><option>Economy</option><option>Science & Tech</option><option>Environment</option><option>Defence</option><option>Sports</option><option>Other</option></select>
+            <button class="primary-btn full" id="saveNote">Save revision card</button>
+          </div>
+          <div class="panel revision-list-panel"><div class="panel-head"><div><b>Your revision cards</b><small id="revisionCardCount">0 saved cards</small></div><button class="text-btn" id="reviewMode">Review mode →</button></div><div id="revisionList" class="revision-list"><div class="empty-state">No revision cards yet. Create your first card.</div></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-alerts">
+        <div class="page-intro"><div class="eyebrow">OFFICIAL EXAMINATION INFORMATION</div><h1>Exam alerts</h1><p>Quick access to official examination portals. Verify every deadline on the official notice.</p></div>
+        <div class="alert-grid">
+          <a class="alert-card" href="https://ssc.gov.in/" target="_blank" rel="noopener"><span class="alert-icon">▣</span><div><b>Staff Selection Commission</b><small>Notifications, calendar, admit cards and results</small></div><span>↗</span></a>
+          <a class="alert-card" href="https://upsc.gov.in/" target="_blank" rel="noopener"><span class="alert-icon">◈</span><div><b>Union Public Service Commission</b><small>Exam calendar, CSE notifications and results</small></div><span>↗</span></a>
+          <a class="alert-card" href="https://nta.ac.in/" target="_blank" rel="noopener"><span class="alert-icon">▤</span><div><b>National Testing Agency</b><small>Official examination notices</small></div><span>↗</span></a>
+          <a class="alert-card" href="https://employmentnews.gov.in/" target="_blank" rel="noopener"><span class="alert-icon">◷</span><div><b>Employment News</b><small>Government recruitment information</small></div><span>↗</span></a>
+        </div>
+        <div class="notice wide-notice"><b>Important</b><p>This initial version provides official portal shortcuts, not a verified automated notification crawler. Always check the original official notice for dates, eligibility and amendments.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div class="eyebrow">APPLICATION PREFERENCES</div><h1>Settings</h1><p>Manage your device-local data and news discovery preferences.</p></div>
+        <div class="settings-grid">
+          <div class="panel settings-card"><h3>News discovery</h3><p>EXAMRADAR uses GDELT's public news search endpoint for headline discovery. Availability and coverage can vary.</p><label class="field-label" for="defaultRange">Default news period</label><select id="defaultRange"><option value="1d">Last 24 hours</option><option value="3d">Last 3 days</option><option value="7d" selected>Last 7 days</option><option value="30d">Last 30 days</option></select><button class="secondary-btn" id="saveSettings">Save preferences</button></div>
+          <div class="panel settings-card"><h3>Personal data</h3><p>Bookmarks, notes, saved news and quiz history are stored in this browser using local storage.</p><button class="secondary-btn" id="exportData">Export my data (JSON)</button><button class="danger-btn" id="clearData">Delete all local data</button></div>
+          <div class="panel settings-card"><h3>Installation</h3><p>On Android, open this app in Chrome and use the browser menu → Add to Home screen / Install app. On desktop, use the install icon in the address bar when available.</p><button class="secondary-btn" id="installHelp">Show install instructions</button></div>
+          <div class="panel settings-card"><h3>About this version</h3><p><b>EXAMRADAR AI v1.0</b><br>Zero-budget, local-first PWA foundation. No paid services or API keys required for the core features.</p><span class="small-muted" id="appStatus">Checking application status…</span></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>EXAMRADAR AI <b>•</b> PERSONAL EDITION</span><span>Built for focused preparation, not endless scrolling.</span></footer>
+    </main>
+  </div>
+  <div class="mobile-nav">
+    <button class="active" data-page="home"><span>⌂</span><small>Home</small></button>
+    <button data-page="news"><span>▤</span><small>News</small></button>
+    <button data-page="analyze"><span>✳</span><small>Analyze</small></button>
+    <button data-page="revision"><span>▧</span><small>Revise</small></button>
+    <button data-page="settings"><span>⚙</span><small>Settings</small></button>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
